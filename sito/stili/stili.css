@@ -1,0 +1,555 @@
+/* Stili per il sito della Piscina Acquapool - Versione Premium UX */
+
+:root {
+    --piscina-blu: #0077be;
+    --piscina-azzurro: #f0f9ff;
+    --testo-colore: #2c3e50;
+    --bianco: #ffffff;
+    --errore: #e74c3c;
+    --successo: #2ecc71;
+    --accento: #ffd700; /* Oro per elementi che devono attirare l'attenzione */
+    --bordo-arrotondato: 20px;
+    --ombra-morbida: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, -apple-system, sans-serif;
+    line-height: 1.8;
+    margin: 0;
+    padding: 0;
+    color: var(--testo-colore);
+    background-color: #f0f4f8;
+}
+
+header {
+    background: linear-gradient(135deg, #005c97 0%, #363795 100%);
+    color: var(--bianco);
+    padding: 4rem 0;
+    text-align: center;
+    border-bottom-left-radius: 50px;
+    border-bottom-right-radius: 50px;
+    box-shadow: var(--ombra-morbida);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 3.5rem;
+    font-weight: 800;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    margin-top: 10px;
+}
+
+nav {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(15px);
+    padding: 1.2rem 2.5rem;
+    text-align: center;
+    position: sticky;
+    top: 20px;
+    z-index: 1000;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    width: fit-content;
+    margin: -35px auto 0;
+    border-radius: 100px;
+    display: flex;
+    gap: 10px;
+}
+
+nav a {
+    color: var(--testo-colore);
+    text-decoration: none;
+    padding: 10px 20px;
+    font-weight: 600;
+    border-radius: 50px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+nav a:hover {
+    background-color: var(--piscina-blu);
+    color: white;
+    transform: translateY(-2px);
+}
+
+main {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 40px;
+    background-color: var(--bianco);
+    border-radius: var(--bordo-arrotondato);
+    box-shadow: var(--ombra-morbida);
+}
+
+section {
+    margin-bottom: 50px;
+}
+
+h2 {
+    color: var(--piscina-blu);
+    font-size: 2.2rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    display: inline-block;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 60%;
+    height: 4px;
+    background: var(--piscina-blu);
+    border-radius: 2px;
+}
+
+/* Home */
+.hero {
+    text-align: center;
+}
+
+.hero-img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    object-position: center 30%;
+    border-radius: var(--bordo-arrotondato);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    margin-bottom: 30px;
+}
+
+.btn-iscriviti {
+    display: inline-block;
+    padding: 18px 45px;
+    background: linear-gradient(135deg, #00b09b 0%, #96c93d 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 100px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-top: 30px;
+    box-shadow: 0 10px 20px rgba(150, 201, 61, 0.3);
+    transition: all 0.4s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-iscriviti:hover {
+    transform: scale(1.05) translateY(-5px);
+    box-shadow: 0 15px 30px rgba(150, 201, 61, 0.4);
+}
+
+/* Corsi */
+.corso-card {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 30px;
+    align-items: center;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: var(--bordo-arrotondato);
+    margin-bottom: 30px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    border: 1px solid #f0f0f0;
+}
+
+@media (max-width: 768px) {
+    .corso-card { grid-template-columns: 1fr; }
+}
+
+/* Galleria */
+.grid-galleria {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.galleria-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.galleria-item p {
+    font-weight: 700;
+    color: var(--piscina-blu);
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    background: var(--piscina-azzurro);
+    padding: 5px 15px;
+    border-radius: 50px;
+    width: fit-content;
+}
+
+.img-placeholder {
+    width: 100%;
+    height: 350px;
+    border-radius: var(--bordo-arrotondato);
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.img-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Layout Iscrizione Premium */
+.iscrizione-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+@media (max-width: 992px) {
+    .iscrizione-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+}
+
+.iscrizione-info h2 {
+    font-size: 2.8rem;
+    line-height: 1.2;
+    margin-top: 10px;
+}
+
+.vantaggi-lista {
+    margin-top: 40px;
+}
+
+.vantaggio-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.vantaggio-item strong {
+    display: block;
+    color: var(--piscina-blu);
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.vantaggio-item p {
+    margin: 0;
+    font-size: 0.95rem;
+    opacity: 0.8;
+}
+
+.iscrizione-form-wrapper {
+    position: relative;
+}
+
+#formIscrizione {
+    max-width: 100%; /* Occupa tutto lo spazio della sua colonna */
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 40px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.05);
+    border: 1px solid #f1f5f9;
+}
+
+.form-group {
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 700;
+    color: var(--piscina-blu);
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+input, select {
+    width: 100%;
+    padding: 15px 20px;
+    border: 2px solid #f1f5f9;
+    border-radius: 15px;
+    background: #f8fafc;
+    color: var(--testo-colore);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+input:focus, select:focus {
+    background: #ffffff;
+    border-color: var(--piscina-blu);
+    box-shadow: 0 0 0 4px rgba(0, 119, 190, 0.1);
+    outline: none;
+}
+
+button#btnInvia {
+    width: 100%;
+    padding: 20px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #0077be 0%, #005c97 100%);
+    color: white;
+    border: none;
+    font-size: 1.1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0, 119, 190, 0.2);
+    transition: all 0.3s ease;
+    margin-top: 15px;
+}
+
+button#btnInvia:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px rgba(0, 119, 190, 0.3);
+    opacity: 1;
+}
+
+#messaggioEsito {
+    margin-top: 30px;
+    padding: 20px;
+    border-radius: 15px;
+    font-weight: 700;
+    text-align: center;
+    animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+footer {
+    padding: 60px 20px;
+    background: linear-gradient(135deg, #2c3e50 0%, #1a252f 100%);
+    color: var(--bianco);
+    margin-top: 80px;
+    border-top-left-radius: 50px;
+    border-top-right-radius: 50px;
+}
+
+.footer-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    text-align: left;
+}
+
+.footer-section h4 {
+    color: var(--accento);
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.footer-section p, .footer-section ul {
+    font-size: 0.95rem;
+    opacity: 0.8;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section a {
+    color: var(--bianco);
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.3s, transform 0.3s;
+    display: inline-block;
+}
+
+.footer-section a:hover {
+    opacity: 1;
+    transform: translateX(5px);
+    color: var(--accento);
+}
+
+.footer-section ul li {
+    margin-bottom: 12px;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.85rem;
+    opacity: 0.6;
+}
+
+/* Nuove sezioni abbellimento */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 40px 0;
+}
+
+.feature-item {
+    text-align: center;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+}
+
+.feature-item:hover {
+    transform: translateY(-10px);
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.testimonial-section {
+    background: #f0f9ff;
+    padding: 40px;
+    border-radius: 30px;
+    margin: 50px 0;
+}
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.testimonial-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    position: relative;
+}
+
+.testimonial-card::before {
+    content: '"';
+    font-size: 4rem;
+    color: var(--piscina-blu);
+    opacity: 0.1;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+}
+
+.faq-section {
+    margin: 50px 0;
+}
+
+.faq-item {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    border: 1px solid #edf2f7;
+}
+
+.faq-item h4 {
+    color: var(--piscina-blu);
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+/* Stili per la pagina Info */
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 30px;
+}
+
+@media (max-width: 768px) {
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.info-card {
+    background: #f8fafc;
+    padding: 30px;
+    border-radius: 25px;
+    border: 1px solid #edf2f7;
+}
+
+.info-card h3 {
+    color: var(--piscina-blu);
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.staff-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.staff-item {
+    text-align: center;
+    padding: 20px;
+}
+
+.staff-avatar {
+    width: 100px;
+    height: 100px;
+    background: var(--piscina-azzurro);
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: var(--piscina-blu);
+    border: 3px solid white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    overflow: hidden;
+}
+
+.staff-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.regolamento-lista {
+    list-style: none;
+    padding: 0;
+}
+
+.regolamento-lista li {
+    padding: 15px;
+    background: white;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+
+.regolamento-icon {
+    color: var(--successo);
+    font-weight: bold;
+}
